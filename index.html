@@ -8,8 +8,9 @@
 <meta property="og:title" content="DevSemDrama · Exercícios">
 <meta property="og:description" content="Assistiu o vídeo? Agora testa se aprendeu. Exercícios rápidos de lógica de programação.">
 <!-- Estatísticas de acesso (GoatCounter). Troque SEU-CODIGO pelo código da sua conta. -->
-<script data-goatcounter="https://aluizio-neto.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://SEU-CODIGO.goatcounter.com/count"
+        data-goatcounter-settings='{"no_onload": true}'
+        async src="https://gc.zgo.at/count.js" onload="window.flushTrack && flushTrack()"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Montserrat:wght@600;800;900&display=swap" rel="stylesheet">
@@ -28,6 +29,11 @@ header{padding:28px 0 8px;display:flex;align-items:center;justify-content:space-
 .hero h1{font-weight:900;font-size:clamp(32px,8vw,48px);line-height:1.05;letter-spacing:-1.5px}
 .hero h1 span{color:var(--y)}
 .hero p{color:var(--mut);margin-top:12px;max-width:520px}
+.ebook{display:block;margin-top:20px;text-decoration:none;background:linear-gradient(135deg,rgba(255,212,0,.14),rgba(122,201,67,.08));border:2px solid var(--y);border-radius:18px;padding:16px 18px;transition:transform .2s}
+.ebook:hover{transform:translateY(-2px)}
+.ebook .eb-tag{display:inline-block;font-size:12px;font-weight:900;letter-spacing:1px;background:var(--y);color:#0d1016;padding:3px 8px;border-radius:6px}
+.ebook b{display:block;font-size:19px;font-weight:900;margin-top:8px}
+.ebook small{display:block;color:var(--mut);font-size:14px;margin-top:2px}
 .prog{margin:22px 0 6px;height:10px;background:var(--card);border-radius:10px;overflow:hidden;border:1px solid var(--line)}
 .prog div{height:100%;background:var(--y);width:0;transition:width .4s}
 .progtxt{font-size:14px;color:var(--mut)}
@@ -220,6 +226,114 @@ const AULAS = [
   ],
   x:{p:'Escreva um if: se a idade for 18 ou mais, mostre "Pode tirar CNH". Senão, mostre "Ainda não".',
      r:'<pre><span class="k">let</span> idade = <span class="n">17</span>;\n<span class="k">if</span> (idade >= <span class="n">18</span>) {\n  console.<span class="f">log</span>(<span class="s">"Pode tirar CNH"</span>);\n} <span class="k">else</span> {\n  console.<span class="f">log</span>(<span class="s">"Ainda não"</span>);\n}</pre>'}},
+
+ {n:'09', t:'Pare de repetir código', d:'Loops: escreve uma vez, repete quantas quiser.',
+  q:[
+   {p:'Quantos números esse código mostra?', code:'for (let i = 1; i <= 5; i++) {\n  console.log(i);\n}',
+    o:['4','5','6','Infinitos'], c:1,
+    e:'i começa em 1 e vai até 5 (por causa do <code>&lt;=</code>): 1, 2, 3, 4, 5. São <b>5</b> números.'},
+   {p:'O que o <code>i++</code> faz?',
+    o:['Zera o i','Soma 1 ao i','Dobra o i','Encerra o loop'], c:1,
+    e:'<code>i++</code> é o mesmo que <code>i = i + 1</code>. Sem ele, i ficaria parado e o loop nunca terminaria.'},
+   {p:'Qual o primeiro e o último valor de i?', code:'for (let i = 0; i < 5; i++) {\n  console.log(i);\n}',
+    o:['1 e 5','0 e 5','0 e 4','1 e 4'], c:2,
+    e:'Começa em <b>0</b>. Com <code>&lt;</code> (sem o igual), o 5 não entra, então o último é <b>4</b>. Continuam sendo 5 voltas.'}
+  ],
+  x:{p:'Escreva um loop que mostre os números pares de 2 a 10.',
+     r:'Uma resposta possível:<pre><span class="k">for</span> (<span class="k">let</span> i = <span class="n">2</span>; i <= <span class="n">10</span>; i += <span class="n">2</span>) {\n  console.<span class="f">log</span>(i);\n}</pre><code>i += 2</code> pula de dois em dois: 2, 4, 6, 8, 10.'}},
+
+ {n:'10', t:'Função é uma receita', d:'Escreve uma vez, usa sempre.',
+  q:[
+   {p:'Qual é o resultado de <code>dobro(7)</code>?', code:'function dobro(numero) {\n  return numero * 2;\n}',
+    o:['7','9','14','49'], c:2,
+    e:'O 7 entra como <code>numero</code>, a função calcula 7 × 2 e devolve <b>14</b>.'},
+   {p:'Em <code>function soma(a, b)</code>, o que são <code>a</code> e <code>b</code>?',
+    o:['O resultado da função','O que a função recebe (parâmetros)','O nome da função','Variáveis globais'], c:1,
+    e:'São os <b>parâmetros</b>: os "ingredientes" que a função recebe quando é chamada, como em <code>soma(2, 3)</code>.'},
+   {p:'O que aparece no console?', code:'function saudacao(nome) {\n  return "Oi, " + nome;\n}\nconsole.log(saudacao("Ana"));',
+    o:['Oi, nome','Oi, Ana','saudacao','Erro'], c:1,
+    e:'O texto "Ana" entra no lugar de <code>nome</code>, então a função devolve <b>"Oi, Ana"</b>.'},
+   {p:'Pegadinha: o que aparece aqui?', code:'function dobro(n) {\n  n * 2;\n}\nconsole.log(dobro(5));',
+    o:['10','5','undefined','Erro'], c:2,
+    e:'A conta é feita, mas sem <code>return</code> a função não devolve nada. Em JavaScript, "nada" aparece como <b>undefined</b>.'}
+  ],
+  x:{p:'Crie uma função <code>triplo</code> que recebe um número e devolve ele vezes três.',
+     r:'<pre><span class="k">function</span> <span class="f">triplo</span>(numero) {\n  <span class="k">return</span> numero * <span class="n">3</span>;\n}\n\nconsole.<span class="f">log</span>(<span class="f">triplo</span>(<span class="n">4</span>)); <span class="c">// 12</span></pre>'}},
+
+ {n:'11', t:'A IA lê currículos no meu trabalho', d:'Bastidores: IA que ajuda, não que substitui.',
+  q:[
+   {p:'No sistema do vídeo, de onde vêm os critérios usados pela IA?',
+    o:['A IA inventa na hora','Ficam cadastrados no sistema antes','Vêm do próprio currículo','São sorteados'], c:1,
+    e:'Os critérios são <b>definidos antes</b> por pessoas. A IA só aplica a mesma régua em todos os currículos.'},
+   {p:'Qual é o papel da pessoa nesse processo?',
+    o:['Nenhum, a IA decide tudo','Só digitar os currículos','Revisar a classificação e tomar a decisão final','Escolher a IA'], c:2,
+    e:'A IA tira o trabalho repetitivo. Quem <b>revisa e decide</b> é uma pessoa. É isso que torna o uso responsável.'},
+   {p:'Por que critérios definidos antes ajudam na avaliação?',
+    o:['Deixam a avaliação igual para todos os candidatos','Deixam a IA mais rápida','Dispensam a revisão','Não ajudam'], c:0,
+    e:'Com a mesma régua para todos, as notas ficam <b>comparáveis</b> e fica mais fácil explicar por que alguém ficou na frente.'}
+  ],
+  x:{p:'Se você fosse programar a pontuação: como calcularia o total a partir das notas de cada critério?', code:'const notas = [25, 40, 15]; // formação, experiência, cursos',
+     r:'Somando as notas. Com o reduce do vídeo 01:<pre><span class="k">const</span> total = notas.<span class="f">reduce</span>((acc, n) => acc + n, <span class="n">0</span>);\n<span class="c">// 80</span></pre>'}},
+
+ {n:'12', t:'Array sem drama', d:'Uma lista que começa no zero.',
+  q:[
+   {p:'O que é <code>frutas[1]</code>?', code:'const frutas = ["maçã", "banana", "uva"];',
+    o:['maçã','banana','uva','undefined'], c:1,
+    e:'A contagem começa no zero: [0] é maçã, <b>[1] é banana</b>, [2] é uva.'},
+   {p:'E qual é o valor de <code>frutas.length</code>?',
+    o:['2','3','4','0'], c:1,
+    e:'<code>length</code> conta quantos itens existem: <b>3</b>. Repare: o último índice (2) é sempre length − 1.'},
+   {p:'O que acontece com <code>frutas[3]</code>?',
+    o:['Mostra uva','Mostra maçã','Dá undefined','Trava o programa'], c:2,
+    e:'Não existe item na posição 3. JavaScript não trava: devolve <b>undefined</b>. É o mesmo bug do NaN no loop com <code>&lt;=</code>.'}
+  ],
+  x:{p:'Como pegar o último item de qualquer array, sem saber o tamanho dele?',
+     r:'<pre>frutas[frutas.length - <span class="n">1</span>]</pre>Se o array tem 3 itens, length − 1 = 2, que é o índice do último. Funciona para qualquer tamanho.'}},
+
+ {n:'13', t:'Herdei um sistema em PHP 5.6', d:'Bastidores: código que funciona não é código seguro.',
+  q:[
+   {p:'Qual é o problema dessa consulta?', code:'$sql = "SELECT * FROM usuarios WHERE cpf = \'" . $_GET[\'cpf\'] . "\'";',
+    o:['Está lenta','O que o usuário digita vai direto pro SQL','Falta ponto e vírgula','O nome da tabela está errado'], c:1,
+    e:'O texto digitado é colado direto na consulta. Quem digita pode alterar o SQL: isso é <b>SQL injection</b>.'},
+   {p:'Como o Laravel resolve isso no exemplo do vídeo?',
+    o:['Escondendo o banco','Proibindo o usuário de digitar','Tratando o valor antes de chegar no banco','Usando PHP 5.6'], c:2,
+    e:'Com <code>Usuario::where(\'cpf\', $request->cpf)</code>, o valor vai <b>separado</b> da consulta, como parâmetro, e nunca é executado como SQL.'},
+   {p:'Verdadeiro ou falso: se o código funciona, ele está seguro.',
+    o:['Verdadeiro','Falso'], c:1,
+    e:'<b>Falso.</b> A consulta vulnerável funciona perfeitamente para quem usa direito. O problema aparece quando alguém usa errado de propósito.'}
+  ],
+  x:{p:'Por que misturar PHP, HTML, CSS e JavaScript no mesmo arquivo dificulta a manutenção?',
+     r:'Porque uma mudança simples (a cor de um botão, uma regra de negócio) exige mexer num arquivo onde tudo depende de tudo. Separando, como o Laravel faz (rotas, controllers, models, views), cada coisa fica num lugar previsível, fica mais fácil testar e mais difícil quebrar o que não tinha nada a ver.'}},
+
+ {n:'14', t:'Frontend x Backend', d:'Salão, cozinha e garçom.',
+  q:[
+   {p:'O botão "Comprar" que aparece na tela faz parte de qual lado?',
+    o:['Frontend','Backend','Banco de dados','Nenhum'], c:0,
+    e:'Tudo o que o usuário vê e toca é <b>frontend</b>, o "salão".'},
+   {p:'Calcular o frete e salvar o pedido no banco é trabalho de qual lado?',
+    o:['Frontend','Backend','Do navegador','Do CSS'], c:1,
+    e:'É a "cozinha": processa, confere e guarda. Isso é <b>backend</b>.'},
+   {p:'Quem leva o pedido do frontend até o backend?',
+    o:['O CSS','O HTML','A API','O banco de dados'], c:2,
+    e:'A <b>API</b> é o garçom: leva o pedido e traz a resposta de volta.'}
+  ],
+  x:{p:'Classifique: tela de login, conferir a senha, cor do botão, salvar o cadastro.',
+     r:'<b>Frontend:</b> tela de login, cor do botão.<br><b>Backend:</b> conferir a senha, salvar o cadastro.'}},
+
+ {n:'15', t:'O que é API', d:'Frontend pede, API leva, backend responde.',
+  q:[
+   {p:'Nesse JSON, qual é o valor de <code>nota</code>?', code:'{ "nome": "Pizzaria do Zé", "nota": 4.8, "tempo": "30 min" }',
+    o:['"Pizzaria do Zé"','4.8','"30 min"','nota'], c:1,
+    e:'JSON é feito de pares <b>chave: valor</b>. A chave é "nota" e o valor é <b>4.8</b>.'},
+   {p:'O que o <code>fetch</code> faz nesse código?', code:'fetch("/api/restaurantes")',
+    o:['Desenha a tela','Pede dados ao servidor','Salva no banco','Apaga os restaurantes'], c:1,
+    e:'O <code>fetch</code> faz o <b>pedido</b> pela API. O servidor responde, normalmente com JSON.'},
+   {p:'Quando o app de entrega mostra os restaurantes, de onde vêm esses dados?',
+    o:['Ficam guardados dentro do app','O servidor manda pela API','O celular inventa','Vêm do CSS'], c:1,
+    e:'O app pede, o <b>servidor responde pela API</b> e o app só monta a tela com os dados que chegaram.'}
+  ],
+  x:{p:'Monte um JSON de um produto com nome, preço e se tem em estoque.',
+     r:'Uma resposta possível:<pre>{\n  <span class="s">"nome"</span>: <span class="s">"Camiseta"</span>,\n  <span class="s">"preco"</span>: <span class="n">59.9</span>,\n  <span class="s">"emEstoque"</span>: <span class="k">true</span>\n}</pre>Texto entre aspas, número sem aspas, verdadeiro/falso como <code>true</code>/<code>false</code>.'}},
 ];
 
 // ============================================================
@@ -264,6 +378,11 @@ function home(){
   <section class="hero">
     <h1>Assistiu o vídeo?<br><span>Agora testa.</span></h1>
     <p>Um exercício rápido pra cada vídeo do DevSemDrama. Sem cadastro, direto do celular.</p>
+    <a class="ebook" href="caderno-logica-sem-drama.pdf" download onclick="track('download-caderno','Download: Caderno de Lógica Sem Drama',true)">
+      <span class="eb-tag">GRÁTIS · PDF</span>
+      <b>Caderno de Lógica Sem Drama</b>
+      <small>15 exercícios do zero com gabarito comentado. Baixar →</small>
+    </a>
     <div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${resp}"><div style="width:${100*resp/total}%"></div></div>
     <div class="progtxt">${resp} de ${total} perguntas respondidas</div>
   </section>
