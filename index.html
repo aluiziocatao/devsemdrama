@@ -9,7 +9,8 @@
 <meta property="og:description" content="Assistiu o vídeo? Agora testa se aprendeu. Exercícios rápidos de lógica de programação.">
 <!-- Estatísticas de acesso (GoatCounter). Troque SEU-CODIGO pelo código da sua conta. -->
 <script data-goatcounter="https://aluizio-neto.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
+        data-goatcounter-settings='{"no_onload": true}'
+        async src="https://gc.zgo.at/count.js" onload="window.flushTrack && flushTrack()"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Montserrat:wght@600;800;900&display=swap" rel="stylesheet">
@@ -333,6 +334,51 @@ const AULAS = [
   ],
   x:{p:'Monte um JSON de um produto com nome, preço e se tem em estoque.',
      r:'Uma resposta possível:<pre>{\n  <span class="s">"nome"</span>: <span class="s">"Camiseta"</span>,\n  <span class="s">"preco"</span>: <span class="n">59.9</span>,\n  <span class="s">"emEstoque"</span>: <span class="k">true</span>\n}</pre>Texto entre aspas, número sem aspas, verdadeiro/falso como <code>true</code>/<code>false</code>.'}},
+
+ {n:'17', t:'Por que seus dados somem?', d:'Banco de dados sem drama.',
+  q:[
+   {p:'Por que o valor de uma variável some quando o programa fecha?',
+    o:['Porque fica guardado na memória, que é apagada','Porque o JavaScript apaga de propósito','Porque falta ponto e vírgula','Não some, fica salvo para sempre'], c:0,
+    e:'Variável vive na <b>memória</b> enquanto o programa roda. Fechou, apagou. Para guardar de verdade, os dados vão para um banco de dados.'},
+   {p:'Numa tabela de banco de dados, o que é cada linha?',
+    o:['Uma coluna','Um registro','Uma senha','Um banco inteiro'], c:1,
+    e:'Cada linha é um <b>registro</b>: um aluno, um produto, um pedido. As colunas são as informações dele (nome, idade...).'},
+   {p:'O que esse comando faz?', code:'SELECT nome FROM alunos;',
+    o:['Apaga a tabela alunos','Cria um aluno chamado nome','Busca a coluna nome da tabela alunos','Ordena os alunos'], c:2,
+    e:'<code>SELECT</code> escolhe o que buscar e <code>FROM</code> diz de qual tabela. Resultado: a lista de <b>nomes</b> dos alunos.'}
+  ],
+  x:{p:'Escreva o SQL para buscar todas as colunas da tabela produtos.',
+     r:'<pre>SELECT * FROM produtos;</pre>O <code>*</code> significa "todas as colunas".'}},
+
+ {n:'18', t:'Git é uma foto do seu código', d:'Git e GitHub sem drama.',
+  q:[
+   {p:'O que é um commit?',
+    o:['Um erro no código','Uma foto (versão salva) do projeto naquele momento','Um tipo de variável','Um servidor na nuvem'], c:1,
+    e:'Cada <b>commit</b> guarda o estado do projeto. Se algo quebrar depois, dá para voltar a ele.'},
+   {p:'Qual é a diferença entre Git e GitHub?',
+    o:['São a mesma coisa','Git é a ferramenta que controla as versões; GitHub é um site que guarda os projetos na nuvem','GitHub é uma linguagem de programação','Git só funciona com Python'], c:1,
+    e:'O <b>Git</b> roda no seu computador e cria o histórico. O <b>GitHub</b> hospeda esse histórico online, para guardar e colaborar.'},
+   {p:'Qual comando cria um commit?',
+    o:['<code>git push</code>','<code>git clone</code>','<code>git commit -m "mensagem"</code>','<code>git init</code>'], c:2,
+    e:'<code>git commit -m "..."</code> cria a foto com uma mensagem. O <code>git push</code> envia os commits para o GitHub.'}
+  ],
+  x:{p:'Explique o que cada comando faz, nesta ordem: git add, git commit, git push.',
+     r:'<b>git add</b>: escolhe os arquivos que vão entrar na foto.<br><b>git commit</b>: tira a foto (cria a versão).<br><b>git push</b>: envia as fotos para o GitHub.'}},
+
+ {n:'19', t:'Como achar um bug', d:'Debug sem drama.',
+  q:[
+   {p:'O que aparece no console?', code:'let preco = 100;\nlet qtd = 3;\nlet desconto;\nlet total = preco * qtd;\ntotal = total - desconto;\nconsole.log(total);',
+    o:['300','0','NaN','Erro'], c:2,
+    e:'<code>desconto</code> foi criada sem valor, então vale <code>undefined</code>. Número menos <code>undefined</code> dá <b>NaN</b>.'},
+   {p:'Você colocou um <code>console.log(total)</code> logo depois do cálculo e ele mostrou 300, o valor certo. Onde está o bug?',
+    o:['Antes do log','Depois do log','No console.log','Não tem bug'], c:1,
+    e:'Se o valor ainda está certo nesse ponto, o problema acontece <b>depois</b>. É assim que você vai cortando o código pela metade.'},
+   {p:'Seu código não funciona e você não sabe por quê. Qual é o melhor primeiro passo?',
+    o:['Apagar tudo e reescrever','Mostrar o valor das variáveis com console.log e comparar com o esperado','Trocar de linguagem','Esperar o erro sumir sozinho'], c:1,
+    e:'Ver os <b>valores reais</b> substitui o chute. Valor certo: o problema está depois. Errado: está antes.'}
+  ],
+  x:{p:'Corrija o código para mostrar 300.', code:'let preco = 100;\nlet qtd = 3;\nlet desconto;\nlet total = preco * qtd;\ntotal = total - desconto;\nconsole.log(total);',
+     r:'Basta dar um valor inicial ao desconto:<pre><span class="k">let</span> desconto = <span class="n">0</span>;</pre>Assim, 300 − 0 = <b>300</b>.'}},
 ];
 
 // ============================================================
