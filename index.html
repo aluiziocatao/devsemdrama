@@ -379,6 +379,51 @@ const AULAS = [
   ],
   x:{p:'Corrija o código para mostrar 300.', code:'let preco = 100;\nlet qtd = 3;\nlet desconto;\nlet total = preco * qtd;\ntotal = total - desconto;\nconsole.log(total);',
      r:'Basta dar um valor inicial ao desconto:<pre><span class="k">let</span> desconto = <span class="n">0</span>;</pre>Assim, 300 − 0 = <b>300</b>.'}},
+
+ {n:'20', t:'Objeto: uma ficha com nomes', d:'Objetos sem drama.',
+  q:[
+   {p:'O que aparece no console?', code:'let pessoa = {\n  nome: "Ana",\n  idade: 25\n};\nconsole.log(pessoa.idade);',
+    o:['"Ana"','25','idade','undefined'], c:1,
+    e:'<code>pessoa.idade</code> busca o valor guardado no campo <b>idade</b>: 25.'},
+   {p:'E agora?', code:'let pessoa = {\n  nome: "Ana",\n  idade: 25\n};\nconsole.log(pessoa.cidade);',
+    o:['Erro','""','undefined','null'], c:2,
+    e:'O objeto não tem o campo <code>cidade</code>. Ler um campo que não existe dá <b>undefined</b>, sem erro.'},
+   {p:'Qual é a forma certa de criar um objeto?',
+    o:['<code>let p = [nome: "Ana"];</code>','<code>let p = { nome: "Ana" };</code>','<code>let p = ( nome = "Ana" );</code>','<code>let p = "nome: Ana";</code>'], c:1,
+    e:'Objeto usa <b>chaves</b> <code>{ }</code> e cada campo é <code>nome: valor</code>. Colchetes <code>[ ]</code> são de lista.'}
+  ],
+  x:{p:'Crie um objeto <code>livro</code> com titulo e paginas, e mostre só o título no console.',
+     r:'<pre><span class="k">let</span> livro = {\n  titulo: <span class="s">"Dom Casmurro"</span>,\n  paginas: <span class="n">256</span>\n};\nconsole.log(livro.titulo);</pre>Qualquer título vale, desde que você acesse com <code>livro.titulo</code>.'}},
+
+ {n:'21', t:'HTML, CSS e JS: quem faz o quê', d:'Web sem drama.',
+  q:[
+   {p:'Você quer mudar a <b>cor</b> de um botão. Qual dos três você usa?',
+    o:['HTML','CSS','JavaScript','Nenhum'], c:1,
+    e:'Cor, tamanho e posição são aparência. Aparência é com o <b>CSS</b>, a roupa da página.'},
+   {p:'Qual linha cria um botão na página?',
+    o:['<code>button { color: red; }</code>','<code>&lt;button&gt;Comprar&lt;/button&gt;</code>','<code>botao.onclick = comprar;</code>','<code>console.log("botão")</code>'], c:1,
+    e:'Dizer <b>o que existe</b> na página é papel do <b>HTML</b>. As outras opções são CSS, JavaScript e um log.'},
+   {p:'O botão aparece, está bonito, mas não faz nada quando você clica. O que está faltando?',
+    o:['Mais HTML','Mais CSS','JavaScript','Uma imagem'], c:2,
+    e:'O que acontece no clique é comportamento. Comportamento é com o <b>JavaScript</b>, o cérebro.'}
+  ],
+  x:{p:'Diga se cada linha é HTML, CSS ou JavaScript:<br>1) <code>&lt;h1&gt;Loja&lt;/h1&gt;</code><br>2) <code>h1 { font-size: 40px; }</code><br>3) <code>alert("Comprado!");</code>',
+     r:'1) <b>HTML</b>: cria o título.<br>2) <b>CSS</b>: muda o tamanho do título.<br>3) <b>JavaScript</b>: mostra uma mensagem (uma ação).'}},
+
+ {n:'22', t:'O que é um framework', d:'Framework sem drama.',
+  q:[
+   {p:'O que é um framework?',
+    o:['Uma linguagem de programação nova','Uma estrutura pronta que organiza e acelera o seu projeto','Um tipo de banco de dados','Um editor de código'], c:1,
+    e:'Framework é uma <b>estrutura pronta</b>: você não começa do zero, só constrói em cima dela.'},
+   {p:'Qual destes é um framework?',
+    o:['JavaScript','PHP','Laravel','HTML'], c:2,
+    e:'<b>Laravel</b> é um framework feito em PHP. JavaScript e PHP são linguagens; HTML é a estrutura da página.'},
+   {p:'O que vale a pena aprender primeiro?',
+    o:['O framework mais famoso do momento','A linguagem em que o framework é feito','Os dois ao mesmo tempo','Nenhum, a IA faz tudo'], c:1,
+    e:'Sem a base da linguagem, o framework vira decoreba. Primeiro <b>a linguagem</b>, depois o framework.'}
+  ],
+  x:{p:'Ligue cada framework à linguagem que você precisa saber antes: React, Laravel, Django.',
+     r:'<b>React</b> → JavaScript<br><b>Laravel</b> → PHP<br><b>Django</b> → Python'}},
 ];
 
 // ============================================================
