@@ -1,0 +1,43 @@
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0d1016;
+  font-family: Arial, sans-serif;
+}
+
+.cartao {
+  background: #ffffff;
+  padding: 32px;
+  border-radius: 16px;
+  text-align: center;
+  max-width: 320px;
+}
+
+.cargo {
+  color: #666666;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  display: inline-block;
+  background: #ffd400;
+  padding: 4px 10px;
+  border-radius: 8px;
+  margin: 4px;
+}
+
+button {
+  background: #0d1016;
+  color: #ffffff;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+}
