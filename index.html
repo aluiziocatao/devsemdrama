@@ -424,6 +424,126 @@ const AULAS = [
   ],
   x:{p:'Ligue cada framework à linguagem que você precisa saber antes: React, Laravel, Django.',
      r:'<b>React</b> → JavaScript<br><b>Laravel</b> → PHP<br><b>Django</b> → Python'}},
+
+ {n:'23', t:'O que é uma API', d:'API sem drama.',
+  q:[
+   {p:'O app do tempo mostra que vai chover. De onde vem essa informação?',
+    o:['O celular mede a chuva','O app pergunta para outro sistema por meio de uma API','O app adivinha','Vem do GPS'], c:1,
+    e:'O app faz um <b>pedido</b> para o sistema de previsão. Essa conversa entre sistemas acontece por uma <b>API</b>.'},
+   {p:'Na comparação do restaurante, quem é a API?',
+    o:['O cliente','A cozinha','O garçom','O prato'], c:2,
+    e:'O <b>garçom</b> leva o pedido e traz a resposta. Você não entra na cozinha, só pede do jeito certo.'},
+   {p:'Por que você não precisa saber como o outro sistema funciona por dentro?',
+    o:['Porque a API define como pedir e o que vem de resposta','Porque todo sistema é igual','Porque a API é sempre gratuita','Porque não existe outro sistema'], c:0,
+    e:'A API é um <b>combinado</b>: faça o pedido neste formato e receba a resposta neste formato. O resto fica escondido.'}
+  ],
+  x:{p:'Pense em um app que você usa (banco, mapa, entrega). Diga uma informação que ele provavelmente busca por API.',
+     r:'Exemplos: o <b>mapa</b> busca rotas e trânsito; o app de <b>entrega</b> busca a localização do entregador; o <b>banco</b> busca seu saldo no servidor. Qualquer dado que vem "de fora" do celular chega por uma API.'}},
+
+ {n:'24', t:'Front-end e back-end', d:'Web sem drama.',
+  q:[
+   {p:'A tela de login, com os campos e o botão "Entrar", é parte do...',
+    o:['Back-end','Front-end','Banco de dados','Nenhum'], c:1,
+    e:'Tudo o que você <b>vê</b> e toca é <b>front-end</b>.'},
+   {p:'Quem confere se a sua senha está certa?',
+    o:['O front-end','O navegador','O back-end','O teclado'], c:2,
+    e:'Verificar senha, salvar dados e fazer cálculos importantes acontece no <b>back-end</b>, longe dos olhos do usuário.'},
+   {p:'Como se chama quem trabalha com front-end e back-end?',
+    o:['Full stack','Designer','Tester','Suporte'], c:0,
+    e:'<b>Full stack</b> é quem faz as duas partes: o salão e a cozinha.'}
+  ],
+  x:{p:'Numa loja online, separe em front ou back: 1) mostrar a foto do produto; 2) calcular o frete; 3) o botão "Comprar"; 4) registrar o pedido.',
+     r:'1) <b>Front</b>  2) <b>Back</b>  3) <b>Front</b>  4) <b>Back</b>. O que aparece na tela é front; o que processa e guarda é back.'}},
+
+ {n:'25', t:'O que é JSON', d:'JSON sem drama.',
+  q:[
+   {p:'Para que serve o JSON?',
+    o:['Para estilizar páginas','Para sistemas trocarem dados em um formato de texto organizado','Para criar bancos de dados','Para rodar JavaScript mais rápido'], c:1,
+    e:'JSON é a <b>língua comum</b> que sistemas usam para mandar dados uns aos outros.'},
+   {p:'Qual destes é um JSON válido?',
+    o:['<code>{ nome: Ana }</code>','<code>{ "nome": "Ana" }</code>','<code>[ "nome" = "Ana" ]</code>','<code>( "nome": "Ana" )</code>'], c:1,
+    e:'Em JSON, as <b>chaves</b> vão sempre entre aspas duplas, assim como os textos.'},
+   {p:'O que aparece no console?', code:'let texto = \'{"nome": "Ana", "idade": 25}\';\nlet dados = JSON.parse(texto);\nconsole.log(dados.idade);',
+    o:['"25"','25','idade','undefined'], c:1,
+    e:'<code>JSON.parse</code> transforma o texto em objeto. Depois, <code>dados.idade</code> devolve o número <b>25</b>.'}
+  ],
+  x:{p:'Escreva um JSON com os dados de um livro: titulo, autor e paginas.',
+     r:'<pre>{\n  <span class="s">"titulo"</span>: <span class="s">"Mensagem"</span>,\n  <span class="s">"autor"</span>: <span class="s">"Fernando Pessoa"</span>,\n  <span class="s">"paginas"</span>: <span class="n">104</span>\n}</pre>Chaves entre aspas, texto entre aspas, número sem aspas.'}},
+
+ {n:'26', t:'O que é um servidor', d:'Web sem drama.',
+  q:[
+   {p:'Seu site funciona no seu computador, mas some quando você desliga. Por quê?',
+    o:['O site foi apagado','Ele só estava no seu computador, que saiu da internet','O navegador bloqueou','Faltou internet no celular de quem acessa'], c:1,
+    e:'Se o site mora no seu computador, ele só existe enquanto o computador está ligado e conectado.'},
+   {p:'O que é um servidor?',
+    o:['Um programa de editar código','Um computador que fica ligado e conectado o tempo todo, respondendo a pedidos','Um tipo de navegador','Um cabo de internet'], c:1,
+    e:'Servidor é um <b>computador que nunca desliga</b>, ligado na internet, pronto pra responder quem acessa o site.'},
+   {p:'Como se chama alugar espaço num servidor para colocar seu site?',
+    o:['Domínio','Hospedagem','Download','Backup'], c:1,
+    e:'<b>Hospedagem</b> é o aluguel do espaço. Domínio é o endereço (como meusite.com).'}
+  ],
+  x:{p:'O GitHub Pages, usado no e-book "Do zero à sua primeira página", é uma hospedagem ou um domínio?',
+     r:'É uma <b>hospedagem</b> gratuita: seus arquivos ficam nos servidores do GitHub. Ele ainda te dá um endereço (seu-usuario.github.io), mas o principal é guardar e servir a página.'}},
+
+ {n:'27', t:'let e const', d:'JavaScript sem drama.',
+  q:[
+   {p:'O que aparece no console?', code:'let pontos = 0;\npontos = pontos + 10;\nconsole.log(pontos);',
+    o:['0','10','Erro','undefined'], c:1,
+    e:'<code>let</code> pode mudar. <code>pontos</code> começou em 0 e passou a valer <b>10</b>.'},
+   {p:'E agora?', code:'const ano = 2000;\nano = 2001;\nconsole.log(ano);',
+    o:['2000','2001','TypeError: Assignment to constant variable.','undefined'], c:2,
+    e:'<code>const</code> não pode receber outro valor. O JavaScript avisa com um <b>TypeError</b> na hora.'},
+   {p:'Qual é a melhor escolha para guardar a data de nascimento de alguém?',
+    o:['let','const','var','Tanto faz'], c:1,
+    e:'Data de nascimento não muda, então <b>const</b>. Regra: comece com const e troque pra let só se precisar mudar.'}
+  ],
+  x:{p:'Decida <code>let</code> ou <code>const</code> para cada um: 1) a vida de um personagem num jogo; 2) o número de dias de uma semana; 3) o total de um carrinho de compras.',
+     r:'1) <b>let</b>, a vida muda.<br>2) <b>const</b>, uma semana sempre tem 7 dias.<br>3) <b>let</b>, o total muda quando você adiciona itens.'}},
+
+ {n:'28', t:'O terminal', d:'Terminal sem drama.',
+  q:[
+   {p:'Para que serve o terminal?',
+    o:['Só para hackers','Dar comandos ao computador escrevendo, em vez de clicar','Editar fotos','Acessar redes sociais'], c:1,
+    e:'O terminal é só outra forma de usar o computador: você <b>escreve o comando</b> e ele obedece.'},
+   {p:'Qual comando entra numa pasta?',
+    o:['ls','cd','open','go'], c:1,
+    e:'<code>cd</code> (change directory) entra numa pasta. Ex.: <code>cd projetos</code>.'},
+   {p:'Qual comando mostra o que tem dentro da pasta atual?',
+    o:['ls','cd','show','dir.open'], c:0,
+    e:'<code>ls</code> lista os arquivos e pastas. No Prompt de Comando do Windows o equivalente é <code>dir</code>.'}
+  ],
+  x:{p:'Abra o terminal (no Windows, o PowerShell) e faça: entre na pasta Documentos e liste o que tem dentro.',
+     r:'<pre>cd Documentos\nls</pre>No PowerShell, <code>ls</code> funciona. No Prompt de Comando antigo, use <code>dir</code>. Se der erro de pasta não encontrada, rode <code>ls</code> antes pra ver o nome exato.'}},
+
+ {n:'29', t:'O que é um algoritmo', d:'Lógica sem drama.',
+  q:[
+   {p:'O que é um algoritmo?',
+    o:['Um tipo de computador','Uma sequência de passos, em ordem, para chegar a um resultado','Uma linguagem de programação','Um erro no código'], c:1,
+    e:'Algoritmo é uma <b>receita</b>: passos em ordem. Programar é escrever essa receita para o computador.'},
+   {p:'Qual destes passos de "fazer café" está na ordem errada?',
+    o:['Ferver a água → passar o café → servir','Pegar a xícara → servir → passar o café','Pegar o pó → colocar no filtro → passar o café','Encher a chaleira → ferver a água → passar o café'], c:1,
+    e:'Servir antes de passar o café não dá certo. <b>Ordem errada vira bug.</b>'},
+   {p:'O que aparece no console?', code:'let x = 2;\nx = x * 3;\nx = x + 1;\nconsole.log(x);',
+    o:['7','9','8','6'], c:0,
+    e:'Na ordem: 2 → 2 × 3 = 6 → 6 + 1 = <b>7</b>. Se trocasse a ordem das linhas, daria 9.'}
+  ],
+  x:{p:'Escreva o algoritmo de "trocar uma lâmpada" em 5 passos.',
+     r:'Um exemplo: 1) desligar o interruptor; 2) pegar uma escada; 3) tirar a lâmpada queimada; 4) colocar a nova; 5) ligar o interruptor e testar. O importante é a ordem: desligar antes de mexer.'}},
+
+ {n:'30', t:'O F12 do navegador', d:'Navegador sem drama.',
+  q:[
+   {p:'O que acontece ao apertar F12 no navegador do computador?',
+    o:['Fecha a aba','Abre o painel do desenvolvedor (DevTools)','Atualiza a página','Salva a página'], c:1,
+    e:'O F12 abre as <b>ferramentas de desenvolvedor</b>, onde você vê e testa o código da página.'},
+   {p:'Em qual aba você vê e altera o HTML da página?',
+    o:['Console','Elements','Network','Sources'], c:1,
+    e:'Na aba <b>Elements</b>. As mudanças valem só na sua tela e somem ao atualizar.'},
+   {p:'Você digita isto na aba Console. O que aparece?', code:'10 * 3 + 2',
+    o:['32','50','"1032"','Erro'], c:0,
+    e:'Multiplicação vem antes da soma: 10 × 3 = 30, mais 2 = <b>32</b>.'}
+  ],
+  x:{p:'Abra qualquer site, aperte F12, vá na aba Console e escreva <code>document.title</code>. O que aparece?',
+     r:'Aparece o <b>título da página</b>, o mesmo texto da aba do navegador. Você acabou de ler uma informação da página usando JavaScript.'}},
 ];
 
 // ============================================================
@@ -472,6 +592,11 @@ function home(){
       <span class="eb-tag">GRÁTIS · PDF</span>
       <b>Caderno de Lógica Sem Drama</b>
       <small>15 exercícios do zero com gabarito comentado. Baixar →</small>
+    </a>
+    <a class="ebook" href="ebook.html" onclick="track('abrir-ebook-primeira-pagina','Clique: e-book Do zero à sua primeira página',true)">
+      <span class="eb-tag">NOVO · GRÁTIS</span>
+      <b>Do zero à sua primeira página</b>
+      <small>Programação + IA: do mapa do iniciante à sua página no ar. Ver →</small>
     </a>
     <div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${resp}"><div style="width:${100*resp/total}%"></div></div>
     <div class="progtxt">${resp} de ${total} perguntas respondidas</div>
